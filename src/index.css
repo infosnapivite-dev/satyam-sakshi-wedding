@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: 'Wolmer';
+  src: url('/src/assets/fonts/Wolmer.otf') format('opentype'),
+       url('/src/assets/fonts/Wolmer.woff') format('woff'),
+       url('/src/assets/fonts/Wolmer.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Donatora';
+  src: url('./assets/Donatora Regular.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.font-donatora {
+  font-family: 'Donatora', 'Cormorant Garamond', 'Playfair Display', serif;
+}
+
+/* Base resets adhering to PRD */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+.gpu-layer {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.countdown-num {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-feature-settings: 'lnum' 1, 'tnum' 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  -webkit-font-feature-settings: 'lnum' 1, 'tnum' 1;
+  -moz-font-feature-settings: 'lnum' 1, 'tnum' 1;
+}
+
+
