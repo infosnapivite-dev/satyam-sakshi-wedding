@@ -131,7 +131,7 @@ export default function OpeningScreen({ onOpen, onSecondImageVisible, onManualSc
             ref={addToPromptRefs}
             src={whiteDividerImg}
             alt="Ornamental Divider"
-            className="w-[160px] sm:w-[190px] md:w-[160px] h-auto object-contain mb-1 opacity-95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] pointer-events-none select-none gpu-layer"
+            className="w-[135px] sm:w-[160px] md:w-[135px] h-auto object-contain mb-1 opacity-95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] pointer-events-none select-none gpu-layer"
             draggable={false}
           />
           <div className="font-cormorant text-[#faf6ee] drop-shadow-[0_2px_14px_rgba(0,0,0,0.92)] leading-[1.18]">
@@ -149,7 +149,7 @@ export default function OpeningScreen({ onOpen, onSecondImageVisible, onManualSc
             ref={addToPromptRefs}
             src={whiteDividerImg}
             alt="Ornamental Divider"
-            className="w-[160px] sm:w-[190px] md:w-[160px] h-auto object-contain mt-1 opacity-95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] pointer-events-none select-none gpu-layer"
+            className="w-[135px] sm:w-[160px] md:w-[135px] h-auto object-contain mt-1 opacity-95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] pointer-events-none select-none gpu-layer"
             draggable={false}
           />
         </div>
