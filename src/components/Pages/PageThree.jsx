@@ -71,18 +71,16 @@ export default function PageThree() {
           ref={namesRef}
           className="gpu-layer flex flex-col items-center w-full text-[#382419]"
           style={{
-            letterSpacing: '0px',
-            fontVariantLigatures: 'common-ligatures contextual',
-            fontFeatureSettings: '"liga" 1, "clig" 1, "calt" 1',
+            letterSpacing: '0.06em',
           }}
         >
-          <span className="font-wolmer font-normal text-[30px] sm:text-[34px] md:text-[29px] leading-[1.05] uppercase">
+          <span className="font-couple font-normal text-[30px] sm:text-[34px] md:text-[29px] leading-[1.05] uppercase">
             SATYAM
           </span>
-          <span className="font-wolmer font-normal text-[21px] sm:text-[24px] md:text-[20px] leading-[1.1] my-0.5">
+          <span className="font-couple font-normal text-[21px] sm:text-[24px] md:text-[20px] leading-[1.1] my-0.5">
             &amp;
           </span>
-          <span className="font-wolmer font-normal text-[30px] sm:text-[34px] md:text-[29px] leading-[1.05] uppercase">
+          <span className="font-couple font-normal text-[30px] sm:text-[34px] md:text-[29px] leading-[1.05] uppercase">
             SAKSHI
           </span>
         </div>

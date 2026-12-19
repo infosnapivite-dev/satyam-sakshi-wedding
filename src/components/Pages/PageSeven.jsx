@@ -101,7 +101,7 @@ export default function PageSeven() {
         </div>
 
         {/* Ornamental Gold Divider - Scaled Up */}
-        <div ref={dividerRef} className="flex justify-center w-full my-0.5 gpu-layer">
+        <div ref={dividerRef} className="flex justify-center w-full my-1 gpu-layer">
           <img
             src={dividerImg}
             alt="Divider"
@@ -110,10 +110,10 @@ export default function PageSeven() {
           />
         </div>
 
-        {/* Couple Names - Scaled Up with Wolmer Font */}
+        {/* Couple Names - Scaled Up */}
         <h2
           ref={namesRef}
-          className="font-wolmer text-[#f5eedc] text-[22px] sm:text-[25px] md:text-[21px] uppercase tracking-[0.18em] font-normal mt-1 sm:mt-1.5 md:mt-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] gpu-layer"
+          className="font-couple text-[#f5eedc] text-[22px] sm:text-[25px] md:text-[21px] uppercase tracking-[0.18em] font-normal mt-1 sm:mt-1.5 md:mt-1 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)] gpu-layer"
         >
           SATYAM &amp; SAKSHI
         </h2>

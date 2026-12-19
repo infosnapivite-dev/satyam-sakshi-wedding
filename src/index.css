@@ -20,8 +20,28 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Lora';
+  src: url('./assets/Lora-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'CormorantGaramond';
+  src: url('./assets/CormorantGaramond-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 .font-donatora {
   font-family: 'Donatora', 'Cormorant Garamond', 'Playfair Display', serif;
+}
+
+.font-couple {
+  font-family: 'CormorantGaramond', 'Cormorant Garamond', serif;
 }
 
 /* Base resets adhering to PRD */
@@ -40,7 +60,7 @@ html, body {
 }
 
 .countdown-num {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Lora', 'Cormorant Garamond', Georgia, serif;
   font-feature-settings: 'lnum' 1, 'tnum' 1;
   font-variant-numeric: lining-nums tabular-nums;
   -webkit-font-feature-settings: 'lnum' 1, 'tnum' 1;

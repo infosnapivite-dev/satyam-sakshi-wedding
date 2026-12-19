@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import img1 from '../../assets/img1.jpg';
 import img2 from '../../assets/img2.jpg';
+import whiteDividerImg from '../../assets/opening page divider.webp';
 
 export default function OpeningScreen({ onOpen, onSecondImageVisible, onManualScrollRequest }) {
   const [isRemoved, setIsRemoved] = useState(false);
@@ -9,38 +10,35 @@ export default function OpeningScreen({ onOpen, onSecondImageVisible, onManualSc
   const [showPrompt, setShowPrompt] = useState(true);
   const img1Ref = useRef(null);
   const promptRef = useRef(null);
-  const pulseTween = useRef(null);
+  const promptItemsRef = useRef([]);
 
-  // Floating gentle entrance and breathing animation for the prompt
+  const addToPromptRefs = (el) => {
+    if (el && !promptItemsRef.current.includes(el)) {
+      promptItemsRef.current.push(el);
+    }
+  };
+
+  // Line-by-line appearing animation for the opening prompt (no floating)
   useEffect(() => {
-    if (!promptRef.current) return;
+    if (!promptRef.current || promptItemsRef.current.length === 0) return;
 
-    gsap.fromTo(
-      promptRef.current,
-      { autoAlpha: 0, y: -14 },
-      {
-        autoAlpha: 1,
-        y: 0,
-        duration: 1.1,
-        delay: 0.2,
-        ease: 'power2.out',
-        force3D: true,
-        onComplete: () => {
-          pulseTween.current = gsap.to(promptRef.current, {
-            y: 5,
-            duration: 1.8,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut',
-            force3D: true,
-          });
-        },
-      }
-    );
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        promptItemsRef.current,
+        { autoAlpha: 0, y: 12 },
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.85,
+          stagger: 0.22,
+          delay: 0.2,
+          ease: 'power2.out',
+          force3D: true,
+        }
+      );
+    }, promptRef);
 
-    return () => {
-      pulseTween.current?.kill();
-    };
+    return () => ctx.revert();
   }, []);
 
   const handlePageClick = () => {
@@ -54,9 +52,6 @@ export default function OpeningScreen({ onOpen, onSecondImageVisible, onManualSc
     }
     if (isBlending) return;
     setIsBlending(true);
-
-    // Stop floating pulse animation
-    pulseTween.current?.kill();
 
     // Smoothly dissolve the prompt text as requested
     if (promptRef.current) {
@@ -126,15 +121,37 @@ export default function OpeningScreen({ onOpen, onSecondImageVisible, onManualSc
         </div>
       )}
 
-      {/* "Tap to Light Up the Palace" Prompt Overlay (Positioned at top, clean text layout) */}
+      {/* "Tap to Illuminate the Celebrations" Prompt Overlay */}
       {showPrompt && (
         <div
           ref={promptRef}
-          className="absolute top-14 sm:top-16 md:top-14 inset-x-0 flex flex-col items-center justify-center pointer-events-none select-none z-20 px-6 text-center gpu-layer"
+          className="absolute top-10 sm:top-12 md:top-10 inset-x-0 flex flex-col items-center justify-center pointer-events-none select-none z-20 px-6 text-center gpu-layer"
         >
-          <p className="font-cormorant text-[20px] sm:text-[23px] md:text-[20px] font-medium tracking-[0.1em] sm:tracking-[0.14em] text-[#faf6ee] drop-shadow-[0_2px_14px_rgba(0,0,0,0.92)]">
-            Tap to Light Up the Fort
-          </p>
+          <img
+            ref={addToPromptRefs}
+            src={whiteDividerImg}
+            alt="Ornamental Divider"
+            className="w-[160px] sm:w-[190px] md:w-[160px] h-auto object-contain mb-1 opacity-95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] pointer-events-none select-none gpu-layer"
+            draggable={false}
+          />
+          <div className="font-cormorant text-[#faf6ee] drop-shadow-[0_2px_14px_rgba(0,0,0,0.92)] leading-[1.18]">
+            <p ref={addToPromptRefs} className="text-[26px] sm:text-[30px] md:text-[26px] font-medium tracking-[0.03em] gpu-layer">
+              Tap to Illuminate
+            </p>
+            <p ref={addToPromptRefs} className="text-[22px] sm:text-[26px] md:text-[22px] italic font-normal tracking-[0.02em] gpu-layer">
+              the Celebrations of
+            </p>
+            <p ref={addToPromptRefs} className="text-[24px] sm:text-[28px] md:text-[24px] font-medium tracking-[0.02em] gpu-layer">
+              <span className="font-couple">Sakshi</span> <span className="italic font-normal">and</span> <span className="font-couple">Satyam.</span>
+            </p>
+          </div>
+          <img
+            ref={addToPromptRefs}
+            src={whiteDividerImg}
+            alt="Ornamental Divider"
+            className="w-[160px] sm:w-[190px] md:w-[160px] h-auto object-contain mt-1 opacity-95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] pointer-events-none select-none gpu-layer"
+            draggable={false}
+          />
         </div>
       )}
     </div>

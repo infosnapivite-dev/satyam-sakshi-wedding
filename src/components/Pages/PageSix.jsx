@@ -98,19 +98,19 @@ export default function PageSix() {
         {/* Blessings Header */}
         <p
           ref={addToRefs}
-          className="font-cormorant italic text-[#382419] leading-tight gpu-layer"
+          className="font-cormorant italic font-medium text-[#382419] leading-tight gpu-layer"
           style={{
             fontSize: 'clamp(13px, min(2.08cqh, 4.45cqw), 18.5px)',
             marginBottom: '0.35cqh',
           }}
         >
-          With the grace of almighty <br />and heavenly blessings of
+          With the grace of the Almighty <br />and the heavenly blessings of
         </p>
 
         {/* Grandparents */}
         <h3
           ref={addToRefs}
-          className="font-cormorant font-normal text-[#382419] leading-snug gpu-layer"
+          className="font-cormorant font-medium text-[#382419] leading-snug gpu-layer"
           style={{ fontSize: 'clamp(14.5px, min(2.42cqh, 5.15cqw), 21.5px)' }}
         >
           Late Shri Sunil Kumar
@@ -127,7 +127,7 @@ export default function PageSix() {
         </div>
         <h3
           ref={addToRefs}
-          className="font-cormorant font-normal text-[#382419] leading-snug gpu-layer"
+          className="font-cormorant font-medium text-[#382419] leading-snug gpu-layer"
           style={{
             fontSize: 'clamp(14.5px, min(2.42cqh, 5.15cqw), 21.5px)',
             marginBottom: '0.8cqh',
@@ -140,21 +140,21 @@ export default function PageSix() {
         <div style={{ marginBottom: '1.15cqh' }}>
           <p
             ref={addToRefs}
-            className="font-cormorant font-normal text-[#382419] leading-[1.15] tracking-wide gpu-layer"
+            className="font-cormorant font-medium text-[#382419] leading-[1.15] tracking-wide gpu-layer"
             style={{ fontSize: 'clamp(11.5px, min(1.88cqh, 3.9cqw), 16px)' }}
           >
             together with her loved ones,
           </p>
           <p
             ref={addToRefs}
-            className="font-cormorant font-normal text-[#382419] leading-[1.15] tracking-wide gpu-layer"
+            className="font-cormorant font-medium text-[#382419] leading-[1.15] tracking-wide gpu-layer"
             style={{ fontSize: 'clamp(11.5px, min(1.88cqh, 3.9cqw), 16px)' }}
           >
-            The Mehrotra family requests the honour of your presence
+            the Mehrotra family requests the honour of your presence
           </p>
           <p
             ref={addToRefs}
-            className="font-cormorant font-normal text-[#382419] leading-[1.15] tracking-wide gpu-layer"
+            className="font-cormorant font-medium text-[#382419] leading-[1.15] tracking-wide gpu-layer"
             style={{ fontSize: 'clamp(11.5px, min(1.88cqh, 3.9cqw), 16px)' }}
           >
             at the wedding of her beloved grandson
@@ -164,13 +164,11 @@ export default function PageSix() {
         {/* Groom Name */}
         <h2
           ref={addToRefs}
-          className="font-wolmer font-normal text-[#382419] uppercase leading-none gpu-layer"
+          className="font-couple font-normal text-[#382419] uppercase leading-none gpu-layer"
           style={{
             fontSize: 'clamp(24px, min(4.0cqh, 8.6cqw), 36px)',
             marginBlock: '0.5cqh',
-            letterSpacing: '0px',
-            fontVariantLigatures: 'common-ligatures contextual',
-            fontFeatureSettings: '"liga" 1, "clig" 1, "calt" 1',
+            letterSpacing: '0.06em',
           }}
         >
           SATYAM
@@ -180,17 +178,17 @@ export default function PageSix() {
         <div style={{ marginBottom: '1.15cqh' }}>
           <p
             ref={addToRefs}
-            className="font-cormorant font-normal text-[#382419] leading-snug gpu-layer"
+            className="font-cormorant font-medium text-[#382419] leading-snug gpu-layer"
             style={{ fontSize: 'clamp(11.5px, min(1.88cqh, 3.9cqw), 16px)' }}
           >
-            (Son of Mrs. Roli Mehrotra &amp; Mr. Kishan Mehrotra)
+            Son of Mrs. Roli Mehrotra &amp; Mr. Kishan Mehrotra
           </p>
         </div>
 
         {/* Connecting Word */}
         <p
           ref={addToRefs}
-          className="font-cormorant italic text-[#382419] leading-none gpu-layer"
+          className="font-cormorant italic font-medium text-[#382419] leading-none gpu-layer"
           style={{
             fontSize: 'clamp(13px, min(2.15cqh, 4.6cqw), 19px)',
             marginBlock: '0.5cqh',
@@ -202,13 +200,11 @@ export default function PageSix() {
         {/* Bride Name */}
         <h2
           ref={addToRefs}
-          className="font-wolmer font-normal text-[#382419] uppercase leading-none gpu-layer"
+          className="font-couple font-normal text-[#382419] uppercase leading-none gpu-layer"
           style={{
             fontSize: 'clamp(24px, min(4.0cqh, 8.6cqw), 36px)',
             marginBlock: '0.5cqh',
-            letterSpacing: '0px',
-            fontVariantLigatures: 'common-ligatures contextual',
-            fontFeatureSettings: '"liga" 1, "clig" 1, "calt" 1',
+            letterSpacing: '0.06em',
           }}
         >
           SAKSHI
@@ -218,39 +214,39 @@ export default function PageSix() {
         <div>
           <p
             ref={addToRefs}
-            className="font-cormorant font-normal text-[#382419] leading-snug gpu-layer"
+            className="font-cormorant font-medium text-[#382419] leading-snug gpu-layer"
             style={{ fontSize: 'clamp(11.5px, min(1.88cqh, 3.9cqw), 16px)' }}
           >
-            (Daughter of Mrs. Sangeeta &amp; Mr. Shekhar Keshri)
+            Daughter of Mrs. Sangeeta &amp; Mr. Shekhar Keshri
           </p>
           <p
             ref={addToRefs}
-            className="font-cormorant font-normal text-[#382419] leading-snug gpu-layer"
+            className="font-cormorant font-medium text-[#382419] leading-snug gpu-layer"
             style={{ fontSize: 'clamp(11.5px, min(1.88cqh, 3.9cqw), 16px)' }}
           >
-            (Granddaughter of Late Shri Satish Kr. Keshri
+            Granddaughter of Late Shri Satish Kr. Keshri
           </p>
           <p
             ref={addToRefs}
-            className="font-cormorant font-normal text-[#382419] leading-snug gpu-layer"
+            className="font-cormorant font-medium text-[#382419] leading-snug gpu-layer"
             style={{ fontSize: 'clamp(11.5px, min(1.88cqh, 3.9cqw), 16px)' }}
           >
-            &amp; Smt. Rita Keshri)
+            &amp; Smt. Rita Keshri
           </p>
         </div>
 
         {/* Venue */}
-        <div style={{ marginTop: '0.8cqh' }}>
+        <div style={{ marginTop: '1.15cqh' }}>
           <p
             ref={addToRefs}
-            className="font-cormorant font-normal text-[#382419] leading-snug gpu-layer"
+            className="font-cormorant font-medium text-[#382419] leading-snug gpu-layer"
             style={{ fontSize: 'clamp(11.5px, min(1.88cqh, 3.9cqw), 16px)' }}
           >
             at
           </p>
           <p
             ref={addToRefs}
-            className="font-cormorant font-normal text-[#382419] leading-snug gpu-layer"
+            className="font-cormorant font-medium text-[#382419] leading-snug gpu-layer"
             style={{ fontSize: 'clamp(11.5px, min(1.88cqh, 3.9cqw), 16px)' }}
           >
             Alila Fort, Bishangarh
