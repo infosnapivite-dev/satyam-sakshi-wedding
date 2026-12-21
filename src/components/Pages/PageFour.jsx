@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import ScrollUpIndicator from '../Common/ScrollUpIndicator';
 import page4Bg from '../../assets/page4.jpg';
 import dividerImg from '../../assets/divider.webp';
 import bandhaniBazarBg from '../../assets/event backgrounds/bandhani bazar.webp';
@@ -217,6 +218,8 @@ export default function PageFour({ onSelectEvent }) {
           </button>
         </div>
       ))}
+
+      <ScrollUpIndicator containerRef={containerRef} />
     </section>
   );
 }

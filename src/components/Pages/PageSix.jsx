@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import ScrollUpIndicator from '../Common/ScrollUpIndicator';
 import page6Bg from '../../assets/page6.jpg';
 import omLogo from '../../assets/om logo.png';
 import ganeshaLogo from '../../assets/ganesha logo.png';
@@ -253,6 +254,8 @@ export default function PageSix() {
           </p>
         </div>
       </div>
+
+      <ScrollUpIndicator containerRef={containerRef} />
     </section>
   );
 }

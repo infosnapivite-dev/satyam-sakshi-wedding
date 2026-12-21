@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import ScrollUpIndicator from '../Common/ScrollUpIndicator';
 import page3Bg from '../../assets/page3.jpg';
 import dividerImg from '../../assets/divider.webp';
 
@@ -77,13 +78,13 @@ export default function PageThree() {
           }}
         >
           <span className="font-couple font-normal text-[33px] sm:text-[37px] md:text-[32px] leading-[1.05] uppercase">
-            SAKSHI
+            SATYAM
           </span>
           <span className="font-couple font-normal text-[23px] sm:text-[26px] md:text-[22px] leading-[1.1] my-0.5">
             &amp;
           </span>
           <span className="font-couple font-normal text-[33px] sm:text-[37px] md:text-[32px] leading-[1.05] uppercase">
-            SATYAM
+            SAKSHI
           </span>
         </div>
 
@@ -113,6 +114,8 @@ export default function PageThree() {
           </p>
         </div>
       </div>
+
+      <ScrollUpIndicator containerRef={containerRef} />
     </section>
   );
 }

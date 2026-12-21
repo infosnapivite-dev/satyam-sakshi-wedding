@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import ScrollUpIndicator from '../Common/ScrollUpIndicator';
 import page5Bg from '../../assets/page5.jpg';
 
 // Target wedding date: 22 Jan (handles live countdown dynamically)
@@ -190,6 +191,8 @@ export default function PageFive() {
           </div>
         </div>
       </div>
+
+      <ScrollUpIndicator containerRef={containerRef} />
     </section>
   );
 }
