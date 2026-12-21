@@ -12,33 +12,34 @@ export default function OpeningScreen({ onOpen, onSecondImageVisible, onManualSc
   const promptRef = useRef(null);
   const promptItemsRef = useRef([]);
 
-  const addToPromptRefs = (el) => {
+  promptItemsRef.current = [];
+  const addPromptRef = (el) => {
     if (el && !promptItemsRef.current.includes(el)) {
       promptItemsRef.current.push(el);
     }
   };
 
-  // Line-by-line appearing animation for the opening prompt (no floating)
+  // Smooth line-by-line appearing animation (no floating loop)
   useEffect(() => {
-    if (!promptRef.current || promptItemsRef.current.length === 0) return;
+    if (!promptItemsRef.current.length) return;
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        promptItemsRef.current,
-        { autoAlpha: 0, y: 12 },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.85,
-          stagger: 0.22,
-          delay: 0.2,
-          ease: 'power2.out',
-          force3D: true,
-        }
-      );
-    }, promptRef);
+    const anim = gsap.fromTo(
+      promptItemsRef.current,
+      { autoAlpha: 0, y: 12 },
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.9,
+        delay: 0.25,
+        stagger: 0.22,
+        ease: 'power2.out',
+        force3D: true,
+      }
+    );
 
-    return () => ctx.revert();
+    return () => {
+      anim.kill();
+    };
   }, []);
 
   const handlePageClick = () => {
@@ -121,35 +122,35 @@ export default function OpeningScreen({ onOpen, onSecondImageVisible, onManualSc
         </div>
       )}
 
-      {/* "Tap to Illuminate the Celebrations" Prompt Overlay */}
+      {/* "Tap to Illuminate the Celebrations of Sakshi and Satyam." Prompt Overlay */}
       {showPrompt && (
         <div
           ref={promptRef}
-          className="absolute top-10 sm:top-12 md:top-10 inset-x-0 flex flex-col items-center justify-center pointer-events-none select-none z-20 px-6 text-center gpu-layer"
+          className="absolute top-[7%] sm:top-[8%] md:top-[7%] inset-x-0 flex flex-col items-center justify-center pointer-events-none select-none z-20 px-6 text-center gpu-layer"
         >
+          {/* Top Divider */}
           <img
-            ref={addToPromptRefs}
+            ref={addPromptRef}
             src={whiteDividerImg}
             alt="Ornamental Divider"
-            className="w-[135px] sm:w-[160px] md:w-[135px] h-auto object-contain mb-1 opacity-95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] pointer-events-none select-none gpu-layer"
+            className="w-[105px] sm:w-[120px] md:w-[110px] h-auto object-contain -mb-2.5 opacity-95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] gpu-layer"
             draggable={false}
           />
-          <div className="font-cormorant text-[#faf6ee] drop-shadow-[0_2px_14px_rgba(0,0,0,0.92)] leading-[1.18]">
-            <p ref={addToPromptRefs} className="text-[26px] sm:text-[30px] md:text-[26px] font-medium tracking-[0.03em] gpu-layer">
-              Tap to Illuminate
-            </p>
-            <p ref={addToPromptRefs} className="text-[22px] sm:text-[26px] md:text-[22px] italic font-normal tracking-[0.02em] gpu-layer">
-              the Celebrations of
-            </p>
-            <p ref={addToPromptRefs} className="text-[24px] sm:text-[28px] md:text-[24px] font-medium tracking-[0.02em] gpu-layer">
-              <span className="font-couple">Sakshi</span> <span className="italic font-normal">and</span> <span className="font-couple">Satyam.</span>
-            </p>
-          </div>
+
+          <p className="font-cormorant text-[23px] sm:text-[27px] md:text-[22px] font-medium leading-[1.18] tracking-[0.02em] text-[#faf6ee] drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">
+            <span ref={addPromptRef} className="block gpu-layer">Tap to Illuminate</span>
+            <span ref={addPromptRef} className="block gpu-layer">the Celebrations of</span>
+            <span ref={addPromptRef} className="block gpu-layer">
+              Sakshi and Satyam
+            </span>
+          </p>
+
+          {/* Bottom Divider */}
           <img
-            ref={addToPromptRefs}
+            ref={addPromptRef}
             src={whiteDividerImg}
             alt="Ornamental Divider"
-            className="w-[135px] sm:w-[160px] md:w-[135px] h-auto object-contain mt-1 opacity-95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)] pointer-events-none select-none gpu-layer"
+            className="w-[105px] sm:w-[120px] md:w-[110px] h-auto object-contain -mt-2.5 opacity-95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)] gpu-layer"
             draggable={false}
           />
         </div>

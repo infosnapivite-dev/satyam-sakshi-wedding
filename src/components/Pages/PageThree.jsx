@@ -58,7 +58,7 @@ export default function PageThree() {
       {/* Background Image */}
       <img
         src={page3Bg}
-        alt="Satyam & Sakshi at Timeless Walls"
+        alt="Sakshi & Satyam at Timeless Walls"
         className="w-full h-full object-cover pointer-events-none select-none gpu-layer"
         draggable={false}
         decoding="async"
@@ -66,22 +66,24 @@ export default function PageThree() {
 
       {/* Elegant Typography Overlay (Upper Right Quadrant matching reference) */}
       <div className="absolute top-[8.5%] right-[4%] w-[52%] max-w-[235px] flex flex-col items-center text-center pointer-events-none select-none gpu-layer z-20">
-        {/* Couple Names (SATYAM / & / SAKSHI) in Wolmer Font */}
+        {/* Couple Names (SAKSHI / & / SATYAM) in Cormorant Garamond Font */}
         <div
           ref={namesRef}
           className="gpu-layer flex flex-col items-center w-full text-[#382419]"
           style={{
-            letterSpacing: '0.06em',
+            letterSpacing: '0px',
+            fontVariantLigatures: 'common-ligatures contextual',
+            fontFeatureSettings: '"liga" 1, "clig" 1, "calt" 1',
           }}
         >
-          <span className="font-couple font-normal text-[30px] sm:text-[34px] md:text-[29px] leading-[1.05] uppercase">
-            SATYAM
+          <span className="font-couple font-normal text-[33px] sm:text-[37px] md:text-[32px] leading-[1.05] uppercase">
+            SAKSHI
           </span>
-          <span className="font-couple font-normal text-[21px] sm:text-[24px] md:text-[20px] leading-[1.1] my-0.5">
+          <span className="font-couple font-normal text-[23px] sm:text-[26px] md:text-[22px] leading-[1.1] my-0.5">
             &amp;
           </span>
-          <span className="font-couple font-normal text-[30px] sm:text-[34px] md:text-[29px] leading-[1.05] uppercase">
-            SAKSHI
+          <span className="font-couple font-normal text-[33px] sm:text-[37px] md:text-[32px] leading-[1.05] uppercase">
+            SATYAM
           </span>
         </div>
 
@@ -99,15 +101,15 @@ export default function PageThree() {
         <div className="gpu-layer flex flex-col items-center w-full">
           <p
             ref={line1Ref}
-            className="font-cormorant italic font-medium text-[#382419] text-[13.5px] sm:text-[15px] md:text-[13px] leading-[1.4] tracking-wide"
+            className="font-cormorant italic font-medium text-[#382419] text-[13px] sm:text-[14.5px] md:text-[12.5px] leading-[1.35] tracking-wide"
           >
-            And amidst these timeless walls,
+            And amidst these timeless
           </p>
           <p
             ref={line2Ref}
-            className="font-cormorant italic font-medium text-[#382419] text-[13.5px] sm:text-[15px] md:text-[13px] leading-[1.4] tracking-wide"
+            className="font-cormorant italic font-medium text-[#382419] text-[13px] sm:text-[14.5px] md:text-[12.5px] leading-[1.35] tracking-wide"
           >
-            a new story begins.
+            walls, a new story begins.
           </p>
         </div>
       </div>

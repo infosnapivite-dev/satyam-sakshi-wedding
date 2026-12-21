@@ -198,7 +198,7 @@ export default function EventModal({ event, onClose }) {
               <span
                 className="font-donatora font-semibold leading-[0.88]"
                 style={{
-                  fontSize: 'clamp(38px, min(7.2cqh, 15.5cqw), 66px)',
+                  fontSize: event.details.dateFontSize || 'clamp(38px, min(7.2cqh, 15.5cqw), 66px)',
                   color: colors.date,
                 }}
               >
@@ -223,7 +223,7 @@ export default function EventModal({ event, onClose }) {
                   marginTop: event.details.compact ? '1.1cqh' : '1.8cqh',
                   marginBottom: event.details.compact ? '0.7cqh' : '1.2cqh',
                   letterSpacing: '0px',
-                  WebkitTextStroke: '0.35px currentColor',
+                  WebkitTextStroke: event.id === 'lunar-whisper' ? '0px' : '0.35px currentColor',
                   fontVariantLigatures: 'common-ligatures contextual',
                   fontFeatureSettings: '"liga" 1, "clig" 1, "calt" 1',
                 }}
@@ -249,7 +249,7 @@ export default function EventModal({ event, onClose }) {
                 style={{
                   fontSize: 'clamp(12px, min(2.05cqh, 4.4cqw), 18.5px)',
                   color: colors.preposition,
-                  marginTop: event.details.compact ? '0.45cqh' : '1.2cqh',
+                  marginTop: event.details.compact ? '0.1cqh' : '1.2cqh',
                 }}
               >
                 {event.details.preposition}
@@ -259,7 +259,7 @@ export default function EventModal({ event, onClose }) {
                 style={{
                   fontSize: 'clamp(14px, min(2.35cqh, 5cqw), 21.5px)',
                   color: colors.accent,
-                  marginTop: event.details.compact ? '0.15cqh' : '0.35cqh',
+                  marginTop: event.details.compact ? '0cqh' : '0.35cqh',
                 }}
               >
                 {event.details.venue}
@@ -271,7 +271,7 @@ export default function EventModal({ event, onClose }) {
                 style={{
                   fontSize: 'clamp(14px, min(2.35cqh, 5cqw), 21px)',
                   color: colors.primary,
-                  marginTop: event.details.compact ? '0.55cqh' : '1.5cqh',
+                  marginTop: event.details.compact ? '0.15cqh' : '1.5cqh',
                 }}
               >
                 {event.details.dressCodeLabel}
@@ -281,7 +281,7 @@ export default function EventModal({ event, onClose }) {
                 style={{
                   fontSize: 'clamp(11.5px, min(2.05cqh, 4.35cqw), 18.5px)',
                   color: colors.accent,
-                  marginTop: event.details.compact ? '0.15cqh' : '0.35cqh',
+                  marginTop: event.details.compact ? '0cqh' : '0.35cqh',
                 }}
               >
                 {event.details.dressCode}

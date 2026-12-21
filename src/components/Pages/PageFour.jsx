@@ -107,6 +107,7 @@ const ITINERARY_CARDS = [
     details: {
       day: 'SUNDAY',
       date: '24',
+      dateFontSize: 'clamp(37px, min(6.9cqh, 14.9cqw), 65px)',
       month: 'JANUARY',
       heading: 'RAJBAGH',
       time: 'Safa Bandi - 12:30 pm | Baraat Departure - 1:30 pm\nBaraat Arrival - 3:00 pm | Dwar Puja\n(Followed by lunch)\nJaimal - 4:30 pm - Reception area | Phera - 6:00 pm',
