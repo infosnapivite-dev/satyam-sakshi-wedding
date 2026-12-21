@@ -141,7 +141,7 @@ export default function OpeningScreen({ onOpen, onSecondImageVisible, onManualSc
             <span ref={addPromptRef} className="block gpu-layer">Tap to Illuminate</span>
             <span ref={addPromptRef} className="block gpu-layer">the Celebrations of</span>
             <span ref={addPromptRef} className="block gpu-layer">
-              Sakshi and Satyam
+              Satyam and Sakshi
             </span>
           </p>
 
