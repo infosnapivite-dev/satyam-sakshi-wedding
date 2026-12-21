@@ -24,7 +24,9 @@ const ITINERARY_CARDS = [
       venue: 'Courtyard and Poolside',
       dressCodeLabel: 'Dress Code:',
       dressCode: 'Simple Rajasthani Traditional Attire\n(Attire is inspiration, comfort is key)',
-      offsetTop: '4.5%',
+      prepositionMarginTop: '0.85cqh',
+      dressCodeMarginTop: '1.15cqh',
+      offsetTop: '5.8%',
     },
   },
   {

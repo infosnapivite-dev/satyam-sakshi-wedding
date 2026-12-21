@@ -249,7 +249,7 @@ export default function EventModal({ event, onClose }) {
                 style={{
                   fontSize: 'clamp(12px, min(2.05cqh, 4.4cqw), 18.5px)',
                   color: colors.preposition,
-                  marginTop: event.details.compact ? '0.1cqh' : '1.2cqh',
+                  marginTop: event.details.prepositionMarginTop || (event.details.compact ? '0.1cqh' : '1.2cqh'),
                 }}
               >
                 {event.details.preposition}
@@ -271,7 +271,7 @@ export default function EventModal({ event, onClose }) {
                 style={{
                   fontSize: 'clamp(14px, min(2.35cqh, 5cqw), 21px)',
                   color: colors.primary,
-                  marginTop: event.details.compact ? '0.15cqh' : '1.5cqh',
+                  marginTop: event.details.dressCodeMarginTop || (event.details.compact ? '0.15cqh' : '1.5cqh'),
                 }}
               >
                 {event.details.dressCodeLabel}
