@@ -105,7 +105,7 @@ export default function PageSix() {
             marginBottom: '0.35cqh',
           }}
         >
-          With the grace of the Almighty <br />and the heavenly blessings of
+          With the grace of the Almighty <br />and the heavenly blessings from our forefathers
         </p>
 
         {/* Grandparents */}
@@ -114,9 +114,20 @@ export default function PageSix() {
           className="font-cormorant font-medium text-[#382419] leading-snug gpu-layer"
           style={{ fontSize: 'clamp(13.5px, min(2.25cqh, 4.8cqw), 20.5px)' }}
         >
-          Late Shri Sunil Kumar
-          Mehrotra
+          Smt. Madhu Mehrotra
         </h3>
+
+        <h3
+          ref={addToRefs}
+          className="font-cormorant font-medium text-[#382419] leading-snug gpu-layer"
+          style={{
+            fontSize: 'clamp(9.5px, min(1.65cqh, 3.45cqw), 13.5px)',
+            marginBottom: '0.8cqh',
+          }}
+        >
+          (Wife of the late Shri Sunil Kumar Mehrotra)
+        </h3>
+
         <div ref={addToRefs} className="flex justify-center w-full gpu-layer" style={{ marginBlock: '0.15cqh' }}>
           <img
             src={kalashImg}
@@ -126,16 +137,6 @@ export default function PageSix() {
             draggable={false}
           />
         </div>
-        <h3
-          ref={addToRefs}
-          className="font-cormorant font-medium text-[#382419] leading-snug gpu-layer"
-          style={{
-            fontSize: 'clamp(13.5px, min(2.25cqh, 4.8cqw), 20.5px)',
-            marginBottom: '0.8cqh',
-          }}
-        >
-          &amp; Smt. Madhu Mehrotra
-        </h3>
 
         {/* Formal Invitation Request */}
         <div style={{ marginBottom: '1.15cqh' }}>
