@@ -47,6 +47,8 @@ export default function EventModal({ event, onClose }) {
     if (sheetRef.current) {
       if (k <= 0) {
         sheetRef.current.style.clipPath = 'polygon(0% 100%, 0% 100%, 0% 100%)';
+      } else if (k >= 199.5) {
+        sheetRef.current.style.clipPath = 'none';
       } else if (k <= 100) {
         sheetRef.current.style.clipPath = `polygon(0% 100%, ${top[0]}% ${top[1]}%, ${bot[0]}% ${bot[1]}%)`;
       } else {
@@ -87,11 +89,11 @@ export default function EventModal({ event, onClose }) {
       { autoAlpha: 1, duration: 0.35, ease: 'power2.out', force3D: true }
     );
 
-    // Fade in close button smoothly as the roll nears completion
+    // Fade in close button quickly so it is responsive on mobile
     gsap.fromTo(
       closeBtnRef.current,
       { autoAlpha: 0, scale: 0.85 },
-      { autoAlpha: 1, scale: 1, duration: 0.35, delay: 0.75, ease: 'power2.out', force3D: true }
+      { autoAlpha: 1, scale: 1, duration: 0.3, delay: 0.25, ease: 'power2.out', force3D: true }
     );
 
     // Smooth, hardware-accelerated unroll from bottom-left corner
@@ -115,6 +117,16 @@ export default function EventModal({ event, onClose }) {
     setIsClosing(true);
     tweenRef.current?.kill();
 
+    let closed = false;
+    const finishClose = () => {
+      if (closed) return;
+      closed = true;
+      onClose?.();
+    };
+
+    // Safety fallback so mobile browsers can never get stuck on close
+    const fallbackTimer = setTimeout(finishClose, 1800);
+
     // Hide close button smoothly
     gsap.to(closeBtnRef.current, {
       autoAlpha: 0,
@@ -124,10 +136,21 @@ export default function EventModal({ event, onClose }) {
       force3D: true,
     });
 
+    if (progressObj.current.value < 0.15) {
+      clearTimeout(fallbackTimer);
+      gsap.to(backdropRef.current, {
+        autoAlpha: 0,
+        duration: 0.2,
+        ease: 'power2.out',
+        onComplete: finishClose,
+      });
+      return;
+    }
+
     // Smooth roll-back into the bottom-left corner
     tweenRef.current = gsap.to(progressObj.current, {
       value: 0,
-      duration: 1.4,
+      duration: 1.2,
       ease: 'power2.inOut',
       onUpdate: () => {
         updateRollFrame(progressObj.current.value);
@@ -138,7 +161,8 @@ export default function EventModal({ event, onClose }) {
           duration: 0.2,
           ease: 'power2.out',
           onComplete: () => {
-            onClose?.();
+            clearTimeout(fallbackTimer);
+            finishClose();
           },
         });
       },
@@ -153,20 +177,19 @@ export default function EventModal({ event, onClose }) {
       {/* Revealed Event Background Sheet (Clipped Diagonally From Bottom-Left) */}
       <div
         ref={sheetRef}
-        className="absolute inset-0 w-full h-full overflow-hidden gpu-layer"
+        className="absolute inset-0 w-full h-full overflow-hidden bg-[#f5efe4]"
         style={{
           clipPath: 'polygon(0% 100%, 0% 100%, 0% 100%)',
           containerType: 'size',
-          contain: 'layout style paint',
           willChange: 'clip-path',
         }}
       >
         <img
           src={event.bgImage}
           alt={event.title}
-          className="w-full h-full object-cover object-center pointer-events-none select-none gpu-layer"
+          className="w-full h-full object-cover object-center pointer-events-none select-none"
           draggable={false}
-          decoding="sync"
+          decoding="async"
         />
 
         {/* Event Details Overlay (Proportionally Scaled to Fit Any Screen Size Inside Upper Arch) */}
@@ -324,7 +347,7 @@ export default function EventModal({ event, onClose }) {
         onClick={handleClose}
         aria-label="Back to event list"
         title="Close"
-        className="absolute top-4 sm:top-5 right-4 sm:right-5 z-50 flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-md border border-white/25 text-[#faf6ee] shadow-[0_4px_16px_rgba(0,0,0,0.5)] transition-colors duration-200 active:scale-95 cursor-pointer gpu-layer"
+        className="absolute top-4 sm:top-5 right-4 sm:right-5 z-[60] flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-md border border-white/25 text-[#faf6ee] shadow-[0_4px_16px_rgba(0,0,0,0.5)] transition-colors duration-200 active:scale-95 cursor-pointer touch-manipulation gpu-layer"
       >
         <X className="w-4 h-4 sm:w-5 sm:h-5" />
       </button>
