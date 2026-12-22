@@ -89,11 +89,11 @@ export default function EventModal({ event, onClose }) {
       { autoAlpha: 1, duration: 0.35, ease: 'power2.out', force3D: true }
     );
 
-    // Fade in close button quickly so it is responsive on mobile
+    // Fade in close button immediately using opacity (never visibility:hidden) so it is always tappable on mobile
     gsap.fromTo(
       closeBtnRef.current,
-      { autoAlpha: 0, scale: 0.85 },
-      { autoAlpha: 1, scale: 1, duration: 0.3, delay: 0.25, ease: 'power2.out', force3D: true }
+      { opacity: 0 },
+      { opacity: 1, duration: 0.25, ease: 'power2.out' }
     );
 
     // Smooth, hardware-accelerated unroll from bottom-left corner
@@ -129,11 +129,9 @@ export default function EventModal({ event, onClose }) {
 
     // Hide close button smoothly
     gsap.to(closeBtnRef.current, {
-      autoAlpha: 0,
-      scale: 0.85,
+      opacity: 0,
       duration: 0.2,
       ease: 'power2.in',
-      force3D: true,
     });
 
     if (progressObj.current.value < 0.15) {
@@ -180,17 +178,16 @@ export default function EventModal({ event, onClose }) {
         className="absolute inset-0 w-full h-full overflow-hidden bg-[#f5efe4]"
         style={{
           clipPath: 'polygon(0% 100%, 0% 100%, 0% 100%)',
-          containerType: 'size',
-          willChange: 'clip-path',
         }}
       >
-        <img
-          src={event.bgImage}
-          alt={event.title}
-          className="w-full h-full object-cover object-center pointer-events-none select-none"
-          draggable={false}
-          decoding="async"
-        />
+        <div className="relative w-full h-full" style={{ containerType: 'size' }}>
+          <img
+            src={event.bgImage}
+            alt={event.title}
+            className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none"
+            draggable={false}
+            decoding="async"
+          />
 
         {/* Event Details Overlay (Proportionally Scaled to Fit Any Screen Size Inside Upper Arch) */}
         {event.details && (() => {
@@ -312,6 +309,7 @@ export default function EventModal({ event, onClose }) {
             </div>
           );
         })()}
+        </div>
       </div>
 
       {/* Pure GPU-Composited 3D Paper Curl & Soft Cast Shadow Strip (Zero CPU Blur Filters) */}
@@ -347,7 +345,7 @@ export default function EventModal({ event, onClose }) {
         onClick={handleClose}
         aria-label="Back to event list"
         title="Close"
-        className="absolute top-4 sm:top-5 right-4 sm:right-5 z-[60] flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-md border border-white/25 text-[#faf6ee] shadow-[0_4px_16px_rgba(0,0,0,0.5)] transition-colors duration-200 active:scale-95 cursor-pointer touch-manipulation gpu-layer"
+        className="absolute top-4 sm:top-5 right-4 sm:right-5 z-[60] flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-black/50 hover:bg-black/70 backdrop-blur-md border border-white/25 text-[#faf6ee] shadow-[0_4px_16px_rgba(0,0,0,0.5)] transition-colors duration-200 active:scale-95 cursor-pointer touch-manipulation"
       >
         <X className="w-4 h-4 sm:w-5 sm:h-5" />
       </button>

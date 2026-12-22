@@ -1,7 +1,10 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
 export default function IPhoneFrame({ children }) {
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth > 600 : true
+  );
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -15,8 +18,13 @@ export default function IPhoneFrame({ children }) {
   const rotateY = useTransform(smoothX, [-0.5, 0.5], [-6, 6]);
 
   useEffect(() => {
+    const checkDesktop = () => setIsDesktop(window.innerWidth > 600);
+    window.addEventListener('resize', checkDesktop);
+
     // Only attach interactive mouse tilt on desktop viewports (> 600px)
-    if (typeof window === 'undefined' || window.innerWidth <= 600) return;
+    if (typeof window === 'undefined' || window.innerWidth <= 600) {
+      return () => window.removeEventListener('resize', checkDesktop);
+    }
 
     const handleMouseMove = (e) => {
       const { innerWidth, innerHeight } = window;
@@ -35,6 +43,7 @@ export default function IPhoneFrame({ children }) {
     window.addEventListener('mouseleave', handleMouseLeave);
 
     return () => {
+      window.removeEventListener('resize', checkDesktop);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('mouseleave', handleMouseLeave);
     };
@@ -43,12 +52,16 @@ export default function IPhoneFrame({ children }) {
   return (
     <motion.div
       className="iphone-wrapper"
-      style={{
-        rotateX,
-        rotateY,
-        transformStyle: 'preserve-3d',
-        willChange: 'transform',
-      }}
+      style={
+        isDesktop
+          ? {
+              rotateX,
+              rotateY,
+              transformStyle: 'preserve-3d',
+              willChange: 'transform',
+            }
+          : undefined
+      }
     >
       {/* Physical Hardware Buttons (Left Edge) */}
       <div className="btn-hardware btn-action" title="Action Button" />
