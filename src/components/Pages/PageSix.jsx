@@ -183,7 +183,7 @@ export default function PageSix() {
             className="font-cormorant font-medium text-[#382419] leading-snug gpu-layer"
             style={{ fontSize: 'clamp(10.5px, min(1.72cqh, 3.55cqw), 15px)' }}
           >
-            Son of Mrs. Roli Mehrotra &amp; Mr. Kishan Mehrotra
+            Son of Mrs. Roli &amp; Mr. Kishan Mehrotra
           </p>
         </div>
 

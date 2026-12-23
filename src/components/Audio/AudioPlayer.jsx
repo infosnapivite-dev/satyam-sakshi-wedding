@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
-import songSource from '../../assets/sakshi-satyam-song.mp3';
+import songSource from '../../assets/Wedding Mashup - trimmed first 1m30s.mp3';
 
 export default function AudioPlayer() {
   const [isPlaying, setIsPlaying] = useState(false);
